@@ -2596,28 +2596,50 @@ subroutine UtilitySortArrayInt(array)
   !
   ! Author: Glenn Hammond
   ! Date: 05/25/22
+  ! Modified by: Piyoosh Jaysaval (heapsort, 10/30/26)
 
   use Option_module
   use String_module
 
   implicit none
 
-  PetscBool :: swapped
-  PetscInt :: i
   PetscInt :: array(:)
-  PetscInt :: tempint
 
+  PetscInt :: tempint
+  PetscInt :: n,first,last,root,child
+
+  ! heapsort, O(n log n): each pass either adds array(first) to the
+  ! max-heap or moves the largest value to array(last), then sifts
+  ! tempint down array(first:last)
+  n = size(array)
+  if (n < 2) return
+  first = n/2 + 1
+  last = n
   do
-    swapped = PETSC_FALSE
-    do i = 1, size(array)-1
-      if (array(i) > array(i+1)) then
-        tempint = array(i)
-        array(i) = array(i+1)
-        array(i+1) = tempint
-        swapped = PETSC_TRUE
+    if (first > 1) then
+      first = first - 1
+      tempint = array(first)
+    else
+      tempint = array(last)
+      array(last) = array(1)
+      last = last - 1
+      if (last == 1) then
+        array(1) = tempint
+        exit
       endif
+    endif
+    root = first
+    do
+      child = 2*root
+      if (child > last) exit
+      if (child < last) then
+        if (array(child+1) > array(child)) child = child+1
+      endif
+      if (.not.array(child) > tempint) exit
+      array(root) = array(child)
+      root = child
     enddo
-    if (.not.swapped) exit
+    array(root) = tempint
   enddo
 
 end subroutine UtilitySortArrayInt
@@ -2630,28 +2652,50 @@ subroutine UtilitySortArrayReal(array)
   !
   ! Author: Glenn Hammond
   ! Date: 05/25/22
+  ! Modified by: Piyoosh Jaysaval (heapsort, 10/30/26)
 
   use Option_module
   use String_module
 
   implicit none
 
-  PetscBool :: swapped
-  PetscInt :: i
   PetscReal :: array(:)
-  PetscReal :: tempreal
 
+  PetscReal :: tempreal
+  PetscInt :: n,first,last,root,child
+
+  ! heapsort, O(n log n): each pass either adds array(first) to the
+  ! max-heap or moves the largest value to array(last), then sifts
+  ! tempreal down array(first:last)
+  n = size(array)
+  if (n < 2) return
+  first = n/2 + 1
+  last = n
   do
-    swapped = PETSC_FALSE
-    do i = 1, size(array)-1
-      if (array(i) > array(i+1)) then
-        tempreal = array(i)
-        array(i) = array(i+1)
-        array(i+1) = tempreal
-        swapped = PETSC_TRUE
+    if (first > 1) then
+      first = first - 1
+      tempreal = array(first)
+    else
+      tempreal = array(last)
+      array(last) = array(1)
+      last = last - 1
+      if (last == 1) then
+        array(1) = tempreal
+        exit
       endif
+    endif
+    root = first
+    do
+      child = 2*root
+      if (child > last) exit
+      if (child < last) then
+        if (array(child+1) > array(child)) child = child+1
+      endif
+      if (.not.array(child) > tempreal) exit
+      array(root) = array(child)
+      root = child
     enddo
-    if (.not.swapped) exit
+    array(root) = tempreal
   enddo
 
 end subroutine UtilitySortArrayReal
