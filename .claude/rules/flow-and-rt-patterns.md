@@ -1,0 +1,1 @@
+../../.agents/rules/flow-and-rt-patterns.md

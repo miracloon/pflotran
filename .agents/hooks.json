@@ -1,0 +1,11 @@
+{
+  "pflotran-guardrails": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/precheck.py --hook",
+        "timeout": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+../../.agents/rules/input-decks-and-python.md

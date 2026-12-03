@@ -15,6 +15,16 @@
 *.synctex.gz
 *.old
 *.md
+!/AGENTS.md
+!/CLAUDE.md
+!/GEMINI.md
+!/.agents/**
+/.claude/*
+!/.claude/settings.json
+!/.claude/skills/
+!/.claude/rules/
+!/.claude/rules/**
+!/.github/**
 .vscode
 .DS_Store
 ._.DS_Store
@@ -57,6 +67,8 @@ regression_tests/default/anisothermal/thc_1d.h5
 *.vrb
 src/pflotran/pflotran_dependencies.txt
 src/pflotran/pflotran_source_files.txt
+src/pflotran/pflotran_dependencies.tmp
+src/pflotran/status
 .git
 .gitignore
 *.rej

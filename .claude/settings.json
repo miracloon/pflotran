@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/database/*.dat)",
+      "Edit(/src/pflotran/pflotran_dependencies.txt)",
+      "Edit(/src/pflotran/pflotran_provenance.F90)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.agents/scripts/precheck.py\" --hook",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
