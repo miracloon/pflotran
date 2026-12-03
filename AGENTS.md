@@ -46,13 +46,13 @@ Target the PETSc version in `.gitlab/petsc-git-version.txt`. Read it there; do n
 
 ## Tests and protected files
 
-Feature branches only. Do not commit to `master` or `maint/v*`. Commit or push only when asked. Commit messages are concise: a short summary of what changed. Do not explain the diff; the diff shows the details.
+Feature branches only. Do not edit files or commit in a checkout on `master` or `maint/v*`. Create a feature branch, or a worktree on one, before the first edit. Commit or push only when asked. Commit messages are concise: a short summary of what changed. Do not explain the diff; the diff shows the details.
 
 `regression_tests/*` and `src/pflotran/unittests/*` are gitignored. Stage new tests with `git add -f`.
 
 Only `STANDARD_CFG` (`make rtest`) is maintained. `make check` runs one calcite deck.
 
-Gold comes from Ubuntu 22.04 GNU PETSc `-O0` (the CI image `pflotran/petsc:<.gitlab/petsc-git-version.txt>`). You may update `.regression.gold` for the tests this change affects, on jammy only. Commit those gold files by themselves, after the code commit, so either commit can be reverted alone. Elsewhere, or on an optimized build, diff two local `.regression` files and do not write gold.
+For now, agents must not create, update, or delete `.regression.gold` files on any host. Only the user updates gold. Gold comes from Ubuntu 22.04 GNU PETSc `-O0` (the CI image `pflotran/petsc:<.gitlab/petsc-git-version.txt>`). To check whether a change alters results, diff two local `.regression` files.
 
 Do not hand-edit `pflotran_dependencies.txt`, `pflotran_provenance.F90`, or `database/*.dat`. Do not delete tracked `.h5` inputs, and do not `rm *.h5` under `regression_tests/`.
 
