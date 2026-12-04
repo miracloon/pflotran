@@ -1114,6 +1114,7 @@ subroutine ZFlowResidual(snes,xx,r,A,realization,debug,ierr)
           Res(zflow_liq_flow_eq)
       endif
       Res = -Res
+      Jdn = -Jdn
       call PetUtilVecSVBL(r_p,local_id,Res,ndof,PETSC_FALSE)
       call PetUtilMatSVBL(A,ghosted_id,ghosted_id,Jdn,ndof)
     enddo

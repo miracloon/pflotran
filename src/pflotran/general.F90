@@ -2057,6 +2057,7 @@ subroutine GeneralJacobian(snes,xx,A,B,realization,debug,ierr)
                         material_parameter%soil_heat_capacity(imat), &
                         Jup)
 
+      Jup = -Jup
       call PUMSetValuesBlockedLocal(A,1,ghosted_id-1,1,ghosted_id-1,Jup, &
                                     ADD_VALUES,ierr);CHKERRQ(ierr)
 
@@ -2508,6 +2509,7 @@ subroutine GeneralSSSandbox(residual,Jacobian,compute_derivative, &
           Jac(GENERAL_GAS_EQUATION_INDEX,:) = 0.d0
           Jac(:,GENERAL_GAS_EQUATION_INDEX) = 0.d0
         endif
+        Jac = -Jac
         call PUMSetValuesBlockedLocal(Jacobian,1,ghosted_id-1,1,ghosted_id-1, &
                                       Jac,ADD_VALUES,ierr);CHKERRQ(ierr)
       else

@@ -1678,6 +1678,7 @@ subroutine WIPPFloJacobian(snes,xx,A,B,realization,pmwss_ptr,pmwell_ptr, &
 
       call WIPPFloConvertUnitsToBRAGFlo(Jup,material_auxvars(ghosted_id), &
                                         option)
+      Jup = -Jup
       call PUMSetValuesBlockedLocal(J,1,ghosted_id-1,1,ghosted_id-1,Jup, &
                                     ADD_VALUES,ierr);CHKERRQ(ierr)
 
@@ -1944,6 +1945,7 @@ subroutine WIPPFloSSSandbox(residual,Jacobian,compute_derivative, &
                               wippflo_auxvars(idof,ghosted_id)%pert
           enddo
         enddo
+        Jac = -Jac
         call PUMSetValuesBlockedLocal(Jacobian,1,ghosted_id-1,1,ghosted_id-1, &
                                       Jac,ADD_VALUES,ierr);CHKERRQ(ierr)
       else

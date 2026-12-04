@@ -938,6 +938,7 @@ subroutine ImmiscibleResidual(snes,xx,r,A,realization,debug,ierr)
           global_auxvars_ss(sum_connection)%mass_balance_delta(1,:) - Res(:)
       endif
       Res = -Res
+      Jdn = -Jdn
       call PetUtilVecSVBL(r_p,local_id,Res,ndof,PETSC_FALSE)
       call PetUtilMatSVBL(A,ghosted_id,ghosted_id,Jdn,ndof)
     enddo

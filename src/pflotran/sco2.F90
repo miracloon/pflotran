@@ -2301,6 +2301,7 @@ subroutine SCO2Jacobian(snes,xx,A,B,realization,pm_well,debug,ierr)
                         material_auxvars(ghosted_id), &
                         scale,well_ndof,Jup)
 
+      Jup = -Jup
       call PUMSetValuesBlockedLocal(J,1,ghosted_id-1,1,ghosted_id-1,Jup, &
                                     ADD_VALUES,ierr);CHKERRQ(ierr)
 

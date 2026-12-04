@@ -1958,6 +1958,7 @@ subroutine HydrateJacobian(snes,xx,A,B,realization,pm_well,debug,ierr)
                         global_auxvars(ghosted_id), &
                         scale,well_ndof,Jup)
 
+      Jup = -Jup
       call PUMSetValuesBlockedLocal(A,1,ghosted_id-1,1,ghosted_id-1,Jup, &
                                     ADD_VALUES,ierr);CHKERRQ(ierr)
 
@@ -2422,6 +2423,7 @@ subroutine HydrateSSSandbox(residual,Jacobian,compute_derivative, &
                               hydrate_auxvars(idof,ghosted_id)%pert
           enddo
         enddo
+        Jac = -Jac
         call PUMSetValuesBlockedLocal(Jacobian,1,ghosted_id-1,1,ghosted_id-1, &
                                       Jac,ADD_VALUES,ierr);CHKERRQ(ierr)
       else
