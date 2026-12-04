@@ -1,0 +1,181 @@
+# Radial TOTAL_MASS_RATE production from a two-phase brine with flashing and
+# halite precipitation in the well cell. Exercises the source/sink Jacobian.
+SIMULATION
+  SIMULATION_TYPE SUBSURFACE
+  PROCESS_MODELS
+    SUBSURFACE_FLOW flow
+      MODE SCO2
+      OPTIONS
+        PHASE_PARTITIONING SPYCHER_SIMPLE
+      /
+    /
+  /
+END
+
+SUBSURFACE
+
+REGRESSION
+  CELL_IDS
+    1
+    2
+    5
+    10
+  /
+  VARIABLES
+    LIQUID_PRESSURE
+    GAS_PRESSURE
+    LIQUID_SATURATION
+    GAS_SATURATION
+    SALT_PRECIPITATE_SATURATION
+    XSL
+    TEMPERATURE
+    THERMODYNAMIC_STATE
+  /
+END
+
+CO2_DATABASE co2_sw.dat
+
+#=========================== discretization ===================================
+GRID
+  TYPE STRUCTURED CYLINDRICAL
+  NXYZ 20 1 1
+  DXYZ
+    7.d0 2.d0 2.d0 2.d0 3.d0 3.d0 4.d0 5.d0 6.d0 8.d0 \
+    10.d0 13.d0 17.d0 22.d0 29.d0 38.d0 50.d0 65.d0 85.d0 110.d0
+    1.d0
+    500.d0
+  /
+END
+
+#=========================== regions ==========================================
+REGION all
+  COORDINATES
+    0.d0 0.d0 0.d0
+    481.d0 1.d0 500.d0
+  /
+END
+
+REGION well
+  BLOCK 1 1 1 1 1 1
+END
+
+REGION east
+  FACE EAST
+  COORDINATES
+    481.d0 0.d0 -1.d20
+    481.d0 1.d0 1.d20
+  /
+END
+
+#=========================== fluid properties =================================
+FLUID_PROPERTY
+  PHASE LIQUID
+  DIFFUSION_COEFFICIENT 1.d-30
+END
+
+FLUID_PROPERTY
+  PHASE GAS
+  DIFFUSION_COEFFICIENT 1.d-30
+END
+
+#=========================== material properties ==============================
+THERMAL_CHARACTERISTIC_CURVES tcc
+  THERMAL_CONDUCTIVITY_FUNCTION DEFAULT
+    THERMAL_CONDUCTIVITY_DRY 2.d0
+    THERMAL_CONDUCTIVITY_WET 2.d0
+  /
+END
+
+CHARACTERISTIC_CURVES cc
+  SATURATION_FUNCTION BROOKS_COREY
+    ALPHA 1.d-3
+    LAMBDA 2.d0
+    LIQUID_RESIDUAL_SATURATION 0.d0
+    MAX_CAPILLARY_PRESSURE 1.d12
+  /
+  PERMEABILITY_FUNCTION BURDINE_BC_LIQ
+    LAMBDA 2.d0
+    LIQUID_RESIDUAL_SATURATION 0.3d0
+  /
+  PERMEABILITY_FUNCTION BURDINE_BC_GAS
+    LAMBDA 2.d0
+    LIQUID_RESIDUAL_SATURATION 0.3d0
+    GAS_RESIDUAL_SATURATION 0.05d0
+  /
+END
+
+MATERIAL_PROPERTY rock
+  ID 1
+  CHARACTERISTIC_CURVES cc
+  THERMAL_CHARACTERISTIC_CURVES tcc
+  POROSITY 0.05d0
+  TORTUOSITY 1.d0
+  ROCK_DENSITY 2600.d0
+  SPECIFIC_HEAT 1000.d0
+  PERMEABILITY
+    PERM_ISO 5.d-14
+  /
+END
+
+#=========================== stratigraphy couplers ============================
+STRATA
+  REGION all
+  MATERIAL rock
+END
+
+#=========================== numerical methods ================================
+NUMERICAL_METHODS FLOW
+  TIMESTEPPER
+    PRESSURE_CHANGE_GOVERNOR 5.d5
+    TEMPERATURE_CHANGE_GOVERNOR 5.d0
+  /
+  NEWTON_SOLVER
+    MAXIMUM_NUMBER_OF_ITERATIONS 25
+  /
+END
+
+#=========================== times ============================================
+TIME
+  FINAL_TIME 2.d4 s
+  INITIAL_TIMESTEP_SIZE 1.d0 s
+  MAXIMUM_TIMESTEP_SIZE 5.d3 s
+END
+
+#=========================== flow conditions ==================================
+FLOW_CONDITION initial
+  TYPE
+    LIQUID_PRESSURE DIRICHLET
+    GAS_PRESSURE DIRICHLET
+    SALT_MASS_FRACTION DIRICHLET
+    TEMPERATURE DIRICHLET
+  /
+  LIQUID_PRESSURE 5998651.6d0
+  GAS_PRESSURE 6.d6
+  SALT_MASS_FRACTION 0.3d0
+  TEMPERATURE 275.55d0 C
+END
+
+FLOW_CONDITION production
+  TYPE
+    RATE TOTAL_MASS_RATE
+  /
+  RATE -65.d0 0.d0 0.d0 0.d0 kg/s kg/s kg/s MW
+END
+
+#=========================== condition couplers ===============================
+INITIAL_CONDITION
+  FLOW_CONDITION initial
+  REGION all
+END
+
+BOUNDARY_CONDITION east
+  FLOW_CONDITION initial
+  REGION east
+END
+
+SOURCE_SINK production
+  FLOW_CONDITION production
+  REGION well
+END
+
+END_SUBSURFACE

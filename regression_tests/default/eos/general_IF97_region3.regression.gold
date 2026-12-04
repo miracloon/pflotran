@@ -1,12 +1,12 @@
 -- GENERIC: Gas Density --
-        1:   2.4569712479096E+02
+        1:   2.4569712481717E+02
 -- DISCRETE: Material ID --
         1:         5
 -- SOLUTION: Flow --
-   Time (seconds):   1.0637890999078E-02
+   Time (seconds):   9.9499969987846E-03
    Time Steps:           38
    Newton Iterations:           44
    Linear Solver Iterations:           44
    Time Step Cuts:            0
-   Solution 2-Norm:   4.9581865551323E+07
-   Residual 2-Norm:   1.1236038333869E-09
+   Solution 2-Norm:   4.9581865561597E+07
+   Residual 2-Norm:   1.1447391696331E-09
