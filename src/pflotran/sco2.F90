@@ -1101,7 +1101,7 @@ subroutine SCO2UpdateAuxVars(realization,pm_well,update_state,update_state_bc)
                                SCO2_LIQUID_PRESSURE_DOF,iconn) = &
                                sco2_auxvars_bc(sum_connection)%pres(lid)
                 boundary_condition%flow_aux_real_var( &
-                               SCO2_GAS_PRESSURE_DOF,iconn) = &
+                               SCO2_TWO_PHASE_GAS_PRES_DOF,iconn) = &
                                sco2_auxvars_bc(sum_connection)%pres(gid)
                 boundary_condition%flow_aux_real_var( &
                                SCO2_SALT_MASS_FRAC_DOF,iconn) = &
