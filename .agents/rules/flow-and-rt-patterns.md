@@ -23,5 +23,6 @@ Traps nothing else catches:
 - `LOG_FORMULATION`: `RTJacobian` applies `MatDiagonalScaleLocal` once. Do not multiply by molality in a reaction kernel. `reaction*` and `reactive_transport` edits must work for both `GIRT` and `OSRT`.
 
 New mode: define `<MODE>_MODE`, then `grep -l ZFLOW_MODE src/pflotran/*.F90` and add a branch at each hit.
+Copy `zflow`: insert `Res` and `J` in one routine with the same coefficient (`+accum^{k+1}`, `-q`, `-F_bc`, `+F` upstream, `-F` downstream). Kernels return the positive term and `d(term)/dX`. A split like `sco2` must repeat that coefficient at the Jacobian insert, including the sandbox.
 
-Debug: `NUMERICAL_JACOBIAN`, `-snes_test_jacobian`, `DEBUG_CELL`, `make pflotran_derivative`.
+Debug: `NUMERICAL_JACOBIAN`, `-snes_test_jacobian` on a term whose derivative is nonzero (a constant source hides a Jacobian sign error; gold will still match), `DEBUG_CELL`, `make pflotran_derivative`.
