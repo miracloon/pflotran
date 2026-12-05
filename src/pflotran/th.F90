@@ -4383,7 +4383,8 @@ subroutine THResidualSourceSink(r,realization,ierr)
       call THSourceSink(source_sink%flow_condition%itype, &
                         source_sink%flow_condition%rate%itype, &
                         flow_array,energy_array, &
-                        th_auxvars(ghosted_id),th_auxvars_ss(iconn), &
+                        th_auxvars(ghosted_id), &
+                        th_auxvars_ss(sum_connection), &
                         material_auxvars(ghosted_id), &
                         source_sink%flow_aux_real_var(:,iconn), &
                         source_sink%flow_condition%rate%aux_real(:), &
@@ -5232,7 +5233,8 @@ subroutine THJacobianSourceSink(A,realization,debug,ierr)
       call THSourceSink(source_sink%flow_condition%itype, &
                         source_sink%flow_condition%rate%itype, &
                         flow_array,energy_array, &
-                        th_auxvars(ghosted_id),th_auxvars_ss(iconn), &
+                        th_auxvars(ghosted_id), &
+                        th_auxvars_ss(sum_connection), &
                         material_auxvars(ghosted_id), &
                         source_sink%flow_aux_real_var(:,iconn), &
                         source_sink%flow_condition%rate%aux_real(:), &

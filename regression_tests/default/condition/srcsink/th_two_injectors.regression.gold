@@ -1,0 +1,20 @@
+-- PRESSURE: Liquid Pressure --
+      Max:   2.0100620788582E+05
+      Min:   2.0010092791871E+05
+     Mean:   2.0055425899153E+05
+        1:   2.0100620788582E+05
+       10:   2.0010092791871E+05
+-- GENERIC: Temperature --
+      Max:   2.0702623846345E+01
+      Min:   1.9828726801178E+01
+     Mean:   2.0054124648716E+01
+        1:   2.0702623846345E+01
+       10:   1.9828726801178E+01
+-- SOLUTION: Flow --
+   Time (seconds):   8.6736110000629E-03
+   Time Steps:           24
+   Newton Iterations:           48
+   Linear Solver Iterations:           48
+   Time Step Cuts:            0
+   Solution 2-Norm:   6.3420891537174E+05
+   Residual 2-Norm:   2.7611383520561E-14

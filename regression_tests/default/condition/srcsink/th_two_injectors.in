@@ -1,0 +1,156 @@
+#Description: 1D TH problem with two mass-rate injectors at different
+# temperatures: 80 C into cell 1, listed first, and 5 C into cell 10,
+# listed second. Each injector must use its own temperature, so cell 10
+# cools below the initial 20 C.
+
+SIMULATION
+  SIMULATION_TYPE SUBSURFACE
+  PROCESS_MODELS
+    SUBSURFACE_FLOW flow
+      MODE TH
+    /
+  /
+END
+
+SUBSURFACE
+
+#=========================== numerical methods ================================
+NUMERICAL_METHODS FLOW
+  LINEAR_SOLVER
+    SOLVER DIRECT
+  /
+END
+
+#=========================== regression =======================================
+REGRESSION
+  CELL_IDS
+    1
+    10
+  /
+  VARIABLES
+    LIQUID_PRESSURE
+    TEMPERATURE
+  /
+END
+
+#=========================== discretization ===================================
+GRID
+  TYPE STRUCTURED
+  NXYZ 10 1 1
+  BOUNDS
+    0.d0 0.d0 0.d0
+    10.d0 1.d0 1.d0
+  /
+END
+
+#=========================== material properties ==============================
+MATERIAL_PROPERTY soil1
+  ID 1
+  POROSITY 0.25d0
+  SPECIFIC_HEAT 1.d3 J/kg-C
+  ROCK_DENSITY 2650.d0 kg/m^3
+  THERMAL_CONDUCTIVITY_DRY 0.5 W/m-C
+  THERMAL_CONDUCTIVITY_WET 0.7 W/m-C
+  PERMEABILITY
+    PERM_ISO 1.d-12 m^2
+  /
+  CHARACTERISTIC_CURVES cc1
+END
+
+#=========================== characteristic curves ============================
+CHARACTERISTIC_CURVES cc1
+  SATURATION_FUNCTION VAN_GENUCHTEN
+    ALPHA 1.d-4 1/Pa
+    M 0.5d0
+    LIQUID_RESIDUAL_SATURATION 0.1d0
+  /
+  PERMEABILITY_FUNCTION MUALEM_VG_LIQ
+    M 0.5d0
+    LIQUID_RESIDUAL_SATURATION 0.1d0
+  /
+END
+
+#=========================== times ============================================
+TIME
+  FINAL_TIME 1.d0 d
+  INITIAL_TIMESTEP_SIZE 1.d0 h
+  MAXIMUM_TIMESTEP_SIZE 1.d0 h
+END
+
+#=========================== regions ==========================================
+REGION all
+  INFINITE
+END
+
+REGION east
+  FACE EAST
+  COORDINATES
+    10.d0 0.d0 0.d0
+    10.d0 1.d0 1.d0
+  /
+END
+
+REGION cell1
+  BLOCK 1 1 1 1 1 1
+END
+
+REGION cell10
+  BLOCK 10 10 1 1 1 1
+END
+
+#=========================== flow conditions ==================================
+FLOW_CONDITION initial
+  TYPE
+    LIQUID_PRESSURE DIRICHLET
+    TEMPERATURE DIRICHLET
+  /
+  LIQUID_PRESSURE 2.d5 Pa
+  TEMPERATURE 20.d0 C
+END
+
+FLOW_CONDITION hot
+  TYPE
+    RATE MASS_RATE
+    TEMPERATURE DIRICHLET
+  /
+  RATE 1.d-4 kg/s
+  TEMPERATURE 80.d0 C
+END
+
+FLOW_CONDITION cold
+  TYPE
+    RATE MASS_RATE
+    TEMPERATURE DIRICHLET
+  /
+  RATE 1.d-4 kg/s
+  TEMPERATURE 5.d0 C
+END
+
+#=========================== condition couplers ===============================
+INITIAL_CONDITION
+  FLOW_CONDITION initial
+  REGION all
+END
+
+BOUNDARY_CONDITION east
+  FLOW_CONDITION initial
+  REGION east
+END
+
+SOURCE_SINK hot_src
+  FLOW_CONDITION hot
+  REGION cell1
+END
+
+SOURCE_SINK cold_src
+  FLOW_CONDITION cold
+  REGION cell10
+END
+
+#=========================== stratigraphy couplers ============================
+STRATA
+  REGION all
+  MATERIAL soil1
+END
+
+END_SUBSURFACE
